@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hotlines | StormReady</title>
+  <link rel="icon" type="images/png" href="images/logo.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class ="main">
+    <div class="navbar">
+      <div class="icon">
+        <img src="images/logo.png" alt="StormReady logo" class="logo-img">
+        <div class="brand-text">
+          <h2 class="logo"><span class="storm">Storm</span><span class="ready">Ready</span></h2>
+          <p class="title">Typhoon Preparedness</p>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="checklist.html">Checklist</a>
+        <a href="hotlines.html" class="active">Emergency Hotlines</a>
+        <a href="guidelines.html">Safety Guidelines</a>
+        <a href="evacuation.html">Evacuation Centers</a>
+        <a href="aboutus.html">About Us</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="gps-btn" type="button" class="btn-gps">
+          <img src="images/blue-loc.png" alt="" class="location-icon">
+          <span id="gps-text" class="gps-text">Location</span>
+        </button>
+      </div>
+    </div>
+    <main class="content">
+      <section class="card hotline-intro">
+        <span class="eyebrow eyebrow-red">DIRECT ASSISTANCE</span>
+        <h1>National &amp; Local Emergency Hotlines</h1>
+        <p>Hotline cards for immediate emergency dispatch. </p>
+      </section>
+      <section class="card hotline-wrap">
+        <div class="hotline-grid">
+          <div class="hotline-card hotline-red">
+            <div class="hotline-top">
+              <h3> NATIONAL EMERGENCY</h3>
+              <img src="images/phone-ring.png" alt=" " class="hotline-icon">
+            </div>
+
+            <div class="hotline-number big">911</div>
+            <p class="hotline-desc">Police, Ambulance, &amp; Fire Rescue</p>
+
+            <a href="tel:911" class="hotline-btn"> TAP TO CALL</a>
+          </div>
+          <div class="hotline-card  hotline-blue">
+          <div class="hotline-top">
+            <h3>DISASTER DESK</h3>
+            <img src="images/buildings.png" alt=" " class="hotline-icon">
+          </div>
+
+          <div class="hotline-number">(02) 8911-1406</div>
+          <p class="hotline-desc">NDRRMC Disaster Operations Center</p>
+
+          <a href="tel:+63289111406" class="hotline-btn"> CALL NDRRMC</a>
+        </div>
+        <div class="hotline-card  hotline-blue">
+          <div class="hotline-top">
+            <h3>WEATHER UPDATES</h3>
+            <img src="images/weather.png" alt=" " class="hotline-icon">
+          </div>
+
+          <div class="hotline-number">(02) 8284-0800</div>
+          <p class="hotline-desc">PAGASA Weather Updates</p>
+
+          <a href="tel:+63282840800" class="hotline-btn"> CALL PAGASA</a>
+        </div>
+        <div class="hotline-card  hotline-blue">
+          <div class="hotline-top">
+            <h3>CARMONA MAIN HOTLINE</h3>
+            <img src="images/buildings.png" alt=" " class="hotline-icon">
+          </div>
+
+          <div class="hotline-number">0917-1120-291</div>
+          <p class="hotline-desc">Local Rescue</p>
+
+          <a href="tel:+639171120291" class="hotline-btn"> CALL LOCAL EMERGENCY</a>
+        </div>
+      </div>
+      </section>
+    </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

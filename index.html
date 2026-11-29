@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home | StormReady</title>
+  <link rel="icon" type="images/png" href="images/logo.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class ="main">
+    <div class="navbar">
+      <div class="icon">
+        <img src="images/logo.png" alt="StormReady logo" class="logo-img">
+        <div class="brand-text">
+          <h2 class="logo"><span class="storm">Storm</span><span class="ready">Ready</span></h2>
+          <p class="title">Typhoon Preparedness</p>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html" class="active">Home</a>
+        <a href="checklist.html">Checklist</a>
+        <a href="hotlines.html">Emergency Hotlines</a>
+        <a href="guidelines.html">Safety Guidelines</a>
+        <a href="evacuation.html">Evacuation Centers</a>
+        <a href="aboutus.html">About Us</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="tel:911" class="btn-emergency">
+          <img src="images/phone-mirror.png" alt="Emergency icon" class="emergency-icon">
+          CALL 911 EMERGENCY
+        </a>
+        <button type="button" id="gps-btn" class="btn-gps">
+          <img src="images/blue-loc.png" alt="" class="location-icon">
+          <span id="gps-text" class="gps-text">Location</span>
+        </button>
+      </div>
+    </div>
+    <main class="content">
+      <section class="card overview">
+        <span class="eyebrow">HOUSEHOLD OVERVIEW</span>
+        <h1>Welcome to StormReady!</h1>
+        <p>Real-time status of your household's readiness level and emergency preparedness. </p>
+      </section>
+      <section class="row">
+        <div class="card readiness">
+          <div class="readiness-head">
+            <span class="label">READINESS PROGRESS</span>
+            <span id="home-badge" class="badge">INCOMPLETE</span>
+          </div>
+
+          <h2 id="home-title">0% Prepared</h2>
+
+          <div class="progress">
+            <div id="home-fill" class="progress-fill" style="width: 0%"></div>
+          </div>
+
+          <p id="home-text" class="packed"> 0 of 10 essential items packed</p>
+
+          <div class="stats">
+            <div class="stat"><span>WATER</span><strong id="home-water">3 Gal</strong></div>
+            <div class="stat"><span>FOOD</span><strong id="home-food">9 Cans</strong></div>
+            <div class="stat"><span>HOUSEHOLD</span><strong id="home-members">1 members</strong></div>
+            <div class="stat"><span>TARGET</span><strong>72 Hours</strong></div>
+          </div>
+        </div>
+        <div class="card fast-access">
+          <span class="eyebrow">FAST ACCESS</span>
+          <h2>Hotline Dial Pad</h2>
+          <p>Tap directly to connect to response agencies</p>
+
+          <div class="dial-buttons">
+            <a href="tel:911" class="dial dial-red">
+              <img src="images/shield.png" alt="" class="dial-icon">
+              NATIONAL 911
+            </a>
+
+            <a href="#" class="dial dial-slate">
+              <img src="images/building.png" alt="" class="dial-icon">
+              NDRRMC
+            </a>
+          </div>
+        </div>
+      </section>
+      <section class="categories">
+        <article class="card cat">
+          <span id="cat-0" class="cat-count">0/3 Packed</span>
+          <span class="cat-icon blue">
+            <img src="images/water.png" alt="">
+          </span>
+          <h3>Water &amp; Rations</h3>
+          <p>3 days food &amp; water storage</p>
+        </article>
+
+        <article class="card cat">
+          <span id="cat-1" class="cat-count">0/3 Packed</span>
+          <span class="cat-icon yellow">
+            <img src="images/bolt.png" alt="">
+          </span>
+          <h3>Power &amp; Light</h3>
+          <p>Flashlight, Radio &amp; Powerbanks</p>
+        </article>
+        
+        <article class="card cat">
+          <span id="cat-2" class="cat-count">0/2 Packed</span>
+          <span class="cat-icon red">
+            <img src="images/medkit.png" alt="">
+          </span>
+          <h3>Medical kit</h3>
+          <p>First Aid Kit, Medicines &amp; Hygiene</p>
+        </article>
+
+        <article class="card cat">
+          <span id="cat-3" class="cat-count">0/2 Packed</span>
+          <span class="cat-icon green">
+            <img src="images/files.png" alt="">
+          </span>
+          <h3>Vital Records</h3>
+          <p>Waterproof pouch &amp; Cash</p>
+      </section>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html> 

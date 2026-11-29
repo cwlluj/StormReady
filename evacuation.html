@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Evacuation | StormReady</title>
+  <link rel="icon" type="images/png" href="images/logo.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class ="main fit">
+    <div class="navbar">
+      <div class="icon">
+        <img src="images/logo.png" alt="StormReady logo" class="logo-img">
+        <div class="brand-text">
+          <h2 class="logo"><span class="storm">Storm</span><span class="ready">Ready</span></h2>
+          <p class="title">Typhoon Preparedness</p>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="checklist.html">Checklist</a>
+        <a href="hotlines.html">Emergency Hotlines</a>
+        <a href="guidelines.html">Safety Guidelines</a>
+        <a href="evacuation.html" class="active">Evacuation Centers</a>
+        <a href="aboutus.html">About Us</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="tel:911" class="btn-emergency">
+            <img src="images/phone-mirror.png" alt="Emergency icon" class="emergency-icon">
+            CALL 911 EMERGENCY
+        </a>
+        <button type="button" id="gps-btn" class="btn-gps">
+            <img src="images/blue-loc.png" alt="" class="location-icon">
+            <span id="gps-text" class="gps-text">Location</span>
+        </button>
+      </div>
+    </div>
+
+    <main class="content">
+        <section class="card overview">
+            <span class="eyebrow eyebrow-green">SAFE SHELTERS</span>
+            <h1>Evacuation Centers</h1>
+            <p>Know where to go before the typhoon arrives. Centers open only when the barangay orders an evacuation.</p>
+        </section>
+
+        <section class="evac-grid">
+
+            <article class="card evac-card">
+                <div class="evac-top">
+                    <span class="evac-icon pin-blue"><img src="images/blue-loc.png" alt=""></span>
+                </div>
+                <h3>Barangay Covered Court</h3>
+                <p><b>Address:</b> J.M. Loyola Street, Barangay Maduya, City of Carmona, Cavite.</p>
+                <p><b>Capacity:</b> 150 to 350 people</p>
+                <p><b>Contact:</b> 0998-975-0114</p>
+            </article>
+
+            <article class="card evac-card">
+                <div class="evac-top">
+                    <span class="evac-icon pin-red"><img src="images/red-loc.png" alt=""></span>
+                </div>
+                <h3>Maduya Elementary School(MADES)</h3>
+                <p><b>Address:</b> Bulangan Street, Barangay Maduya, City of Carmona, Cavite</p>
+                <p><b>Capacity:</b> 500 to 900 people</p>
+                <p><b>Contact:</b> (046) 413-3860 | maduyaelementaryschool@gmail.com</p>
+            </article>
+            <article class="card evac-card">
+                <div class="evac-top">
+                    <span class="evac-icon pin-yellow"><img src="images/yellow-loc.png" alt=""></span>
+                </div>
+                <h3>Maduya Barangay Hall</h3>
+                <p><b>Address:</b> Juanito R. Remulla Sr. Road, Barangay Maduya, City of Carmona, Cavite</p>
+                <p><b>Capacity:</b> 30 to 60 people</p>
+                <p><b>Contact:</b> 0993-982-2047 </p>
+            </article>
+
+            <article class="card evac-card">
+                <div class="evac-top">
+                    <span class="evac-icon pin-green"><img src="images/green-loc.png" alt=""></span>
+                </div>
+                <h3>Carmona Activity Center</h3>
+                <p><b>Address:</b> Sugar Road, City of Carmona, Cavite</p>
+                <p><b>Capacity:</b> 1,500 to 2,500 people</p>
+                <p><b>Contact:</b> (046) 430-0817</p>
+            </article>
+            <aside class="card evac-steps">
+                <h2>How to Evacuate?</h2>
+                <ol>
+                    <li>
+                        <b>Listen to Order.</b>
+                        <span>Follow barangay and LGU Announcements.</span>
+                    </li>
+                    <li>
+                        <b>Secure your Home.</b>
+                        <span>Switch off the main power and lock doors.</span>
+                    </li>
+                    <li>
+                        <b>Bring your Kit.</b>
+                        <span>Take your emergency kit, medicines, IDs and a phone charger.</span>
+                    </li>
+                    <li>
+                        <b>Go Together.</b>
+                        <span>Move with your household and help neighbors who need assistance.</span>
+                    </li>
+                </ol>
+            </aside>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>

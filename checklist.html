@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checklist | StormReady</title>
+  <link rel="icon" type="images/png" href="images/logo.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="main fit">
+    <div class="navbar">
+      <div class="icon">
+        <img src="images/logo.png" alt="StormReady logo" class="logo-img">
+        <div class="brand-text">
+          <h2 class="logo"><span class="storm">Storm</span><span class="ready">Ready</span></h2>
+          <p class="title">Typhoon Preparedness</p>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="checklist.html" class="active">Checklist</a>
+        <a href="hotlines.html">Emergency Hotlines</a>
+        <a href="guidelines.html">Safety Guidelines</a>
+        <a href="evacuation.html">Evacuation Centers</a>
+        <a href="aboutus.html">About Us</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="tel:911" class="btn-emergency">
+          <img src="images/phone-mirror.png" alt="Emergency icon" class="emergency-icon">
+          CALL 911 EMERGENCY
+        </a>
+        <button id="gps-btn" type="button" class="btn-gps">
+          <img src="images/blue-loc.png" alt="" class="location-icon">
+          <span id="gps-text" class="gps-text">Location</span>
+        </button>
+      </div>
+    </div>
+
+    <main class="content">
+      <section class="card-calculator">
+        <div class="calc-text">
+          <span class="eyebrow">HOUSEHOLD CALCULATOR</span>
+          <h1>Supply Checklist</h1>
+          <p>Enter your family headcount to automatically scale drinking water and food needs.</p>
+        </div>
+      </section>
+
+      <section class="check-row">
+        <div class="card progress-card">
+          <div class="readiness-head">
+            <span class="label">YOUR PROGRESS</span>
+            <span class="badge" id="progress-badge">INCOMPLETE</span>
+          </div>
+          <h2 id="progress-title">0% Prepared</h2>
+          <div class="progress">
+            <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+          </div>
+          <p class="packed" id="progress-text">0 of 10 essential items packed</p>
+        </div>
+
+        <div class="members-box">
+          <h3>HOUSEHOLD MEMBERS</h3>
+          <p class="members-sub">72-hour supply standard</p>
+          <div class="counter">
+            <button type="button" class="counter-btn" id="members-minus">-</button>
+            <span class="counter-value" id="members-value">1</span>
+            <button type="button" class="counter-btn" id="members-plus">+</button>
+            
+          </div>
+        </div>
+      </section>
+
+      <section class="card checklist-wrap">
+        <div class="checklist-grid">
+
+          <div class="check-col">
+            <div class="check-head">
+              <img src="images/water.png" alt="" class="check-icon">
+              <h3>Water &amp; Food Ration</h3>
+            </div>
+
+            <label class="check-item">
+              <input type="checkbox" data-id="water">
+              <span class="check-text">
+                <b><span id="water-qty">3</span> gallons of drinking water</b>
+                <small>1 gal/person/day for 3 days.</small>
+              </span>
+            </label>
+
+            <label class="check-item">
+              <input type="checkbox" data-id="food">
+              <span class="check-text">
+                <b><span id="food-qty">9</span> canned or ready goods</b>
+                <small>Non-perishable ready meal.</small>
+              </span>
+            </label>
+
+            <label class="check-item">
+              <input type="checkbox" data-id="opener">
+              <span class="check-text">
+                <b>Manual can opener &amp; utensils</b>
+                <small>Keep store in waterproof pouch.</small>
+              </span>
+            </label>
+          </div>
+
+          <div class="check-col">
+            <div class="check-head">
+              <img src="images/medkit.png" alt="" class="check-icon">
+              <h3>Medical &amp; First Aid</h3>
+            </div>
+
+            <label class="check-item">
+              <input type="checkbox" data-id="firstaid">
+              <span class="check-text">
+                <b>First aid kit</b>
+                <small>Bandages, gauze, alcohol, scissors.</small>
+              </span>
+            </label>
+
+            <label class="check-item">
+              <input type="checkbox" data-id="medicine">
+              <span class="check-text">
+                <b>7-day maintenance medicine</b>
+                <small>For family maintenance drugs.</small>
+              </span>
+            </label>
+          </div>
+
+          <div class="check-col">
+            <div class="check-head">
+              <img src="images/bolt.png" alt="" class="check-icon">
+              <h3>Power &amp; Communication</h3>
+            </div>
+
+            <label class="check-item">
+              <input type="checkbox" data-id="flashlight">
+              <span class="check-text">
+                <b><span id="power-qty">1</span> heavy-duty flashlight</b>
+                <small>1 per family member + extra batteries.</small>
+              </span>
+            </label>
+
+            <label class="check-item">
+              <input type="checkbox" data-id="powerbank">
+              <span class="check-text">
+                <b>Charged powerbank (10,000 mAh)</b>
+                <small>For phone alerts &amp; messaging.</small>
+              </span>
+            </label>
+
+            <label class="check-item">
+              <input type="checkbox" data-id="radio">
+              <span class="check-text">
+                <b>Portable AM/FM Battery Radio.</b>
+                <small>To monitor PAGASA bulletins.</small>
+              </span>
+            </label>
+          </div>
+
+          <div class="check-col">
+            <div class="check-head">
+              <img src="images/files.png" alt="" class="check-icon">
+              <h3>Document &amp; Cash</h3>
+            </div>
+
+            <label class="check-item">
+              <input type="checkbox" data-id="documents">
+              <span class="check-text">
+                <b>Waterproof envelopes for ID &amp; records</b>
+                <small>Titles, birth certificates, IDs, Passport</small>
+              </span>
+            </label>
+
+            <label class="check-item">
+              <input type="checkbox" data-id="cash">
+              <span class="check-text">
+                <b>Emergency cash (in small bills)</b>
+                <small>At least 5,000 pesos per day/person.</small>
+              </span>
+            </label>
+          </div>
+
+        </div>
+
+        <div class="check-foot">
+          <span class="saved-note" id="saved-note">Saved in this device</span>
+          <button type="button" class="btn-clear" id="clear-btn">CLEAR CHECKLIST</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
