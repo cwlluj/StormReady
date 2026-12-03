@@ -1,4 +1,5 @@
 #include "httplib.h"
+#include <cstdlib>
 #include <iostream>
 #include <string>
 
@@ -16,6 +17,7 @@ int countReady(const string& boxes) {
     return done;
 }
 
+// Chooses the readiness message from how many items are ready.
 string showMessage(int done, int total) {
     if (done == total) {
         return "All packed! Your household is ready.";
@@ -42,6 +44,7 @@ string showMessage(int done, int total) {
     }
 }
 
+// Supply amounts for a household
 int waterNeeded(int members){
     return members * 3;
 }
@@ -57,6 +60,7 @@ int flashlightNeeded(int members){
 int main() {
     httplib::Server svr;
 
+    // lets web pages read the answers of the users
     svr.set_default_headers({{"Access-Control-Allow-Origin", "*"}});
 
     svr.Get("/api/hello", [](const httplib::Request&, httplib::Response& res) {
@@ -76,9 +80,11 @@ int main() {
         res.set_content(showMessage(done, total), "text/plain; charset=utf-8");
     });
 
+    // the water, food and flashlight amounts for a household of a given size
     svr.Get("/api/supplies", [](const httplib::Request& req, httplib::Response& res){
         int members = atoi(req.get_param_value("members").c_str());
 
+        // keep the household size between 1 and 20
         if (members < 1){
             members = 1;
         }
@@ -91,8 +97,16 @@ int main() {
         res.set_content(answer, "text/plain");
     });
 
+    // serve the website files from this folder
     svr.set_mount_point("/", ".");
     
-    cout << "Server running at http://127.0.0.1:8080\n";
-    svr.listen("127.0.0.1", 8080);
+    // hosting services give the port in PORT
+    int port = 8080;
+    const char* envPort = getenv("PORT");
+    if (envPort != NULL){
+        port = atoi(envPort);
+    }
+
+    cout << "Server running at http://localhost:" << port << "\n";
+    svr.listen("0.0.0.0", port);
 }

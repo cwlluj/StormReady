@@ -1,5 +1,9 @@
 const MAX_MEMBERS = 20;   // keep the same number as the limit in server.cpp
 
+// Online the C++ server is on the same address
+const API = (location.port === '5500') ? 'http://127.0.0.1:8080' : '';
+
+//checklist page elements
 const plusButton = document.getElementById('members-plus');
 const valueText = document.getElementById('members-value');
 const minusButton = document.getElementById('members-minus');
@@ -8,10 +12,11 @@ const foodText = document.getElementById('food-qty');
 const powerText = document.getElementById('power-qty');
 
 let members = 1;
-let loadingSaved = false;
+let loadingSaved = false; 
 
+// Asks C++ for the water, food and flashlight amounts and shows them
 function updateSupplies(){
-  fetch('http://127.0.0.1:8080/api/supplies?members=' + members)
+  fetch(API + '/api/supplies?members=' + members)
     .then(function(response){
       return response.text();
     })
@@ -27,6 +32,7 @@ function updateSupplies(){
     });
 }
 
+// Saves the headcount and ticked boxes in the local storage 
 function saveChecklist(){
   let boxes = '';
 
@@ -48,6 +54,7 @@ const progressFill = document.getElementById('progress-fill');
 const progressText = document.getElementById('progress-text');
 const progressBadge = document.getElementById('progress-badge');
 
+// Runs when a box is ticked
 function updateProgress(){
   saveChecklist();
   let boxes = '';
@@ -60,7 +67,7 @@ function updateProgress(){
     }
   });
 
-  fetch("http://127.0.0.1:8080/api/count?boxes=" + boxes)
+  fetch(API + "/api/count?boxes=" + boxes)
     .then(function(response){
       return response.text();
     })
@@ -83,7 +90,7 @@ function updateProgress(){
         }
       }
 
-      return fetch('http://127.0.0.1:8080/api/message?boxes=' + boxes);
+      return fetch(API + '/api/message?boxes=' + boxes);
     })
     .then(function(response){
       return response.text();
@@ -104,6 +111,7 @@ function updateProgress(){
 const toast = document.getElementById('toast');
 let toastTimer;
 
+// Shows the message box in the middle of the screen.
 function showMessage(text){
   if (!toast) return;
   toast.textContent = text;
@@ -117,6 +125,7 @@ function showMessage(text){
 
 const clearButton = document.getElementById('clear-btn');
 
+// Puts back the saved headcount and ticked boxes when the page opens
 function loadChecklist(){
   const savedMembers = localStorage.getItem('members');
   const savedBoxes = localStorage.getItem('boxes');
@@ -136,12 +145,14 @@ function loadChecklist(){
   }
 }
 
+// Disables + at the maximum and - at 1
 function updateMemberButtons(){
   plusButton.disabled = members >= MAX_MEMBERS;
   minusButton.disabled = members <= 1;
   plusButton.title = (members >= MAX_MEMBERS) ? 'Maximum of ' + MAX_MEMBERS + ' members' : '';
 }
 
+// Only runs on the checklist page (where the + button exists)
 if (plusButton){
   plusButton.addEventListener('click', function(){
     if (members < MAX_MEMBERS){
@@ -179,9 +190,10 @@ if (plusButton){
   updateMemberButtons();
 }
 
-// --- HOME PAGE LOADER ---
+//home page elements
 const homeTitle = document.getElementById('home-title');
 
+// Fills the Home page from the saved checklist
 function loadHome(){
   const savedMembers = Math.min(Number(localStorage.getItem('members')) || 1, MAX_MEMBERS);
   const savedBoxes = localStorage.getItem('boxes') || '0000000000';
@@ -192,7 +204,7 @@ function loadHome(){
   }
 
   // Ask C++ server for water and food amounts
-  fetch('http://127.0.0.1:8080/api/supplies?members=' + savedMembers)
+  fetch(API + '/api/supplies?members=' + savedMembers)
     .then(function(res){ return res.text(); })
     .then(function(text){
       const numbers = text.split(',');
@@ -200,7 +212,7 @@ function loadHome(){
       document.getElementById('home-food').textContent = numbers[1] + ' Cans';
     });
 
-  fetch('http://127.0.0.1:8080/api/count?boxes=' + savedBoxes)
+  fetch(API + '/api/count?boxes=' + savedBoxes)
     .then(function(res){ return res.text(); })
     .then(function(text){
       const done = Number(text);
@@ -221,6 +233,7 @@ function loadHome(){
       }
     });
 
+  // Slices of the saved boxes for the category cards, in card order
   const slices = [
     savedBoxes.slice(0, 3),
     savedBoxes.slice(5, 8),
@@ -229,7 +242,7 @@ function loadHome(){
   ];
 
   slices.forEach(function(part, index){
-    fetch('http://127.0.0.1:8080/api/count?boxes=' + part)
+    fetch(API + '/api/count?boxes=' + part)
       .then(function(res){ return res.text(); })
       .then(function(text){
         const el = document.getElementById('cat-' + index);
@@ -244,9 +257,11 @@ if (homeTitle){
   loadHome();
 }
 
+//location button and text on the home page
 const gpsBtn = document.getElementById('gps-btn');
 const gpsText = document.getElementById('gps-text');
 
+// "Santa Rosa" -> "Sta. Rosa"
 function shortName(name){
   return name
     .replace(/^City of /i, '')
@@ -255,6 +270,7 @@ function shortName(name){
     .replace(/^Santo /i, 'Sto. ');
 }
 
+// Getting the user's location 
 function findLocation(){
   if (!navigator.geolocation){
     gpsText.textContent = 'GPS Unsupported';
@@ -308,6 +324,7 @@ if (gpsBtn){
     gpsText.textContent = savedPlace;
   }
 
+  // clicking opens Google Maps at your coordinates
   gpsBtn.addEventListener('click', function(){
     const coords = localStorage.getItem('coords');
     if (coords){
@@ -317,5 +334,5 @@ if (gpsBtn){
     }
   });
 
-  findLocation();
+  findLocation();   // runs automatically when the page loads
 }
